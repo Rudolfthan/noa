@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment & OS files
+.env
+.env.*
+.DS_Store
+
+# Archives
+*.zip
