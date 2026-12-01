@@ -1,4 +1,4 @@
-import { AlertOctagon, CheckCircle2, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 interface EndModalProps {
   outcome: 'won' | 'blackout';
@@ -20,48 +20,42 @@ export function EndModal({
   const isWin = outcome === 'won';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#1E293B] p-6 shadow-2xl">
-        <div className="flex items-start gap-3">
-          <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-              isWin
-                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
-                : 'border-red-500/40 bg-red-500/15 text-red-400'
-            }`}
-          >
-            {isWin ? <CheckCircle2 className="h-5 w-5" /> : <AlertOctagon className="h-5 w-5" />}
-          </div>
-          <div>
-            <h2 className="text-lg font-semibold text-slate-100">
-              {isWin
-                ? 'Grid Secured! You Kept the Lights On'
-                : 'BLACKOUT — Welcome to Stage 6!'}
-            </h2>
-            <p className="mt-1 text-sm text-slate-300">
-              {isWin
-                ? 'The Karoo town stayed powered through kickoff, halftime kettles, and bedtime.'
-                : blackoutReason ?? 'Town demand went unmet.'}
-            </p>
-          </div>
-        </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-md rounded-lg border border-[#262B34] bg-[#15181E] p-6 shadow-2xl">
+        <p
+          className={`font-mono text-[11px] font-medium tracking-wider uppercase ${
+            isWin ? 'text-[#00C2A8]' : 'text-red-400'
+          }`}
+        >
+          {isWin ? 'Shift Complete' : 'Grid Fault · Blackout'}
+        </p>
+        <h2 className="mt-1 text-lg font-semibold text-zinc-100">
+          {isWin
+            ? 'Grid Secured! You Kept the Lights On'
+            : 'BLACKOUT — Grid Offline'}
+        </h2>
+        <p className="mt-1.5 text-sm text-zinc-300">
+          {isWin
+            ? 'Springbok Town stayed powered through kickoff, halftime kettles, and bedtime.'
+            : blackoutReason ?? 'Town demand went unmet.'}
+        </p>
 
         {/* Mini scorecard */}
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+        <div className="mt-5 grid grid-cols-2 divide-x divide-[#262B34] overflow-hidden rounded-md border border-[#262B34] bg-[#0D0F12]">
+          <div className="p-3.5">
+            <p className="font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
               Final Battery
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-100">
-              {finalBatteryMWh} <span className="text-xs font-normal text-slate-400">MWh</span>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-zinc-100">
+              {finalBatteryMWh} <span className="text-xs font-normal text-zinc-500">MWh</span>
             </p>
           </div>
-          <div className="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <div className="p-3.5">
+            <p className="font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
               Hours Survived
             </p>
-            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-slate-100">
-              {hoursSurvived} <span className="text-xs font-normal text-slate-400">/ {totalHours}</span>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-zinc-100">
+              {hoursSurvived} <span className="text-xs font-normal text-zinc-500">/ {totalHours}</span>
             </p>
           </div>
         </div>
@@ -69,7 +63,7 @@ export function EndModal({
         <button
           type="button"
           onClick={onRestart}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-white cursor-pointer"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-[#0D0F12] transition hover:bg-white cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" />
           <span>Play Again</span>

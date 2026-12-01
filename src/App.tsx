@@ -99,8 +99,8 @@ export function App() {
   }, [gamePhase, elapsedMs, mode, batteryMWh, currentSlot, hourIndex]);
 
   return (
-    <div className="min-h-screen bg-[#0F172A] px-4 py-4 text-slate-100 md:px-6 md:py-5">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3">
+    <div className="min-h-screen bg-[#0D0F12] px-3 py-3 text-zinc-100 md:px-6 md:py-5">
+      <div className="mx-auto max-w-7xl divide-y divide-[#262B34] overflow-hidden rounded-lg border border-[#262B34] bg-[#15181E]">
         <TopBar
           slot={currentSlot}
           hourIndex={hourIndex}
@@ -110,7 +110,7 @@ export function App() {
           onTogglePause={togglePause}
         />
 
-        <main className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <main className="grid grid-cols-1 divide-y divide-[#262B34] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           <div className="lg:col-span-9">
             <GridDiagram
               slot={currentSlot}

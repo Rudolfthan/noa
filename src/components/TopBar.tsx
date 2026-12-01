@@ -1,4 +1,4 @@
-import { AlertTriangle, Cloud, CloudSun, Pause, Play, Sun, Wind, Zap } from 'lucide-react';
+import { Cloud, CloudSun, Pause, Play, Sun, Wind } from 'lucide-react';
 import type { HourlySlot } from '../types';
 
 interface TopBarProps {
@@ -10,16 +10,16 @@ interface TopBarProps {
   onTogglePause: () => void;
 }
 
-/** Selects a subtle, clean weather icon matching the slot's Karoo conditions. */
+/** Minimal weather icon matching the slot's Karoo conditions. */
 function WeatherIcon({ slot }: { slot: HourlySlot }) {
   if (slot.solar === 0 && slot.wind >= 15) {
-    return <Wind className="h-4 w-4 text-sky-400" />;
+    return <Wind className="h-4 w-4 text-[#00C2A8]" />;
   }
   if (slot.solar === 0) {
-    return <Cloud className="h-4 w-4 text-slate-400" />;
+    return <Cloud className="h-4 w-4 text-zinc-400" />;
   }
   if (slot.event?.includes('Cloud')) {
-    return <CloudSun className="h-4 w-4 text-amber-300" />;
+    return <CloudSun className="h-4 w-4 text-amber-400" />;
   }
   return <Sun className="h-4 w-4 text-amber-400" />;
 }
@@ -36,38 +36,37 @@ export function TopBar({
   const bannerText = slot.event ? `${slot.phase} — ${slot.event}` : slot.phase;
 
   return (
-    <header className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-stretch">
+    <header className="grid grid-cols-1 divide-y divide-[#262B34] bg-[#15181E] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
       {/* Left: Title, clock, pause control, and hour countdown bar */}
-      <div className="flex flex-col justify-between rounded-xl border border-slate-700/80 bg-[#1E293B] px-4 py-3 lg:col-span-4">
+      <div className="flex flex-col justify-between px-4 py-3.5 lg:col-span-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-emerald-400" />
-              <h1 className="text-sm font-semibold tracking-wider text-slate-100 uppercase">
-                Watts for Supper
-              </h1>
-            </div>
-            <p className="mt-0.5 text-xs text-slate-400">Rugby Match Night · Karoo Grid</p>
+            <h1 className="text-sm font-semibold tracking-wider text-zinc-100 uppercase">
+              Watts for Supper
+            </h1>
+            <p className="mt-0.5 font-mono text-[11px] tracking-wide text-zinc-400 uppercase">
+              Rugby Match Night · Springbok Town
+            </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="rounded-md border border-slate-700 bg-slate-900/80 px-2.5 py-1 font-mono text-base font-semibold tabular-nums text-slate-100">
+          <div className="flex items-center gap-2">
+            <span className="rounded-md border border-[#262B34] bg-[#0D0F12] px-2.5 py-1 font-mono text-base font-semibold tabular-nums text-zinc-100">
               {slot.time}
             </span>
             <button
               type="button"
               onClick={onTogglePause}
               aria-label={isPaused ? 'Resume simulation' : 'Pause simulation'}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#262B34] bg-[#0D0F12] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900 cursor-pointer"
             >
               {isPaused ? (
                 <>
-                  <Play className="h-3.5 w-3.5 text-emerald-400" />
+                  <Play className="h-3.5 w-3.5 text-[#00C2A8]" />
                   <span>Play</span>
                 </>
               ) : (
                 <>
-                  <Pause className="h-3.5 w-3.5 text-slate-300" />
+                  <Pause className="h-3.5 w-3.5 text-zinc-400" />
                   <span>Pause</span>
                 </>
               )}
@@ -77,19 +76,19 @@ export function TopBar({
 
         {/* Hour countdown progress bar */}
         <div className="mt-3">
-          <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] text-zinc-400">
             <span>
-              Hour <span className="font-mono tabular-nums text-slate-300">{hourIndex + 1}</span> of{' '}
-              <span className="font-mono tabular-nums text-slate-300">{totalHours}</span>
+              Hour <span className="font-mono tabular-nums text-zinc-200">{hourIndex + 1}</span> /{' '}
+              <span className="font-mono tabular-nums text-zinc-200">{totalHours}</span>
             </span>
             <span className="font-mono tabular-nums">
               {isPaused ? 'PAUSED' : `${Math.max(0, Math.ceil((100 - progressPercent) / 10))}s`}
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-[#0D0F12]">
             <div
               className={`h-full transition-[width] duration-75 ease-linear ${
-                isPaused ? 'bg-slate-500' : 'bg-emerald-500'
+                isPaused ? 'bg-zinc-600' : 'bg-[#00C2A8]'
               }`}
               style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
             />
@@ -97,47 +96,36 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Center: Phase / Surprise Event alert banner */}
+      {/* Center: Phase / Surprise Event status strip */}
       <div
-        className={`flex items-center gap-3 rounded-xl border px-4 py-3 lg:col-span-5 ${
-          isAlert
-            ? 'border-amber-500/70 bg-amber-500/10 text-amber-200'
-            : 'border-slate-700/80 bg-[#1E293B] text-slate-200'
+        className={`flex flex-col justify-center px-4 py-3.5 lg:col-span-5 ${
+          isAlert ? 'border-l-2 border-l-amber-500 bg-amber-500/[0.07]' : ''
         }`}
       >
-        <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
-            isAlert
-              ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-              : 'border-slate-700 bg-slate-900/70 text-slate-400'
+        <p
+          className={`font-mono text-[11px] font-medium tracking-wider uppercase ${
+            isAlert ? 'text-amber-400' : 'text-zinc-400'
           }`}
         >
-          <AlertTriangle className="h-4 w-4" />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[11px] font-medium tracking-wider uppercase opacity-75">
-            {slot.event ? 'Grid Event Active' : slot.isPeak ? 'Peak Demand Window' : 'Current Phase'}
-          </p>
-          <p className="truncate text-sm font-semibold">{bannerText}</p>
-        </div>
+          {slot.event ? 'Grid Event' : slot.isPeak ? 'Peak Window' : 'Current Phase'}
+        </p>
+        <p className="mt-1 truncate text-sm font-medium text-zinc-100">{bannerText}</p>
       </div>
 
-      {/* Right: Karoo Forecast Card */}
-      <div className="flex items-center justify-between rounded-xl border border-slate-700/80 bg-[#1E293B] px-4 py-3 lg:col-span-3">
+      {/* Right: Karoo Forecast cell */}
+      <div className="flex items-center justify-between px-4 py-3.5 lg:col-span-3">
         <div>
-          <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-            Karoo Forecast
+          <p className="font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+            Springbok Forecast
           </p>
-          <div className="mt-1 flex items-center gap-2">
+          <div className="mt-1.5 flex items-center gap-2">
             <WeatherIcon slot={slot} />
-            <span className="text-sm font-medium text-slate-100">{slot.weather}</span>
+            <span className="text-sm font-medium text-zinc-200">{slot.weather}</span>
           </div>
         </div>
-        <div className="text-right">
-          <span className="font-mono text-2xl font-semibold tabular-nums text-slate-100">
-            {slot.temperatureC}°C
-          </span>
-        </div>
+        <span className="font-mono text-2xl font-semibold tabular-nums text-zinc-100">
+          {slot.temperatureC}°C
+        </span>
       </div>
     </header>
   );

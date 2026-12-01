@@ -2,7 +2,7 @@
 
 A clean-energy microgrid management game built with React, TypeScript, and Tailwind CSS for the **NOA Graduate Technology Analyst (Software Engineering)** creative challenge.
 
-You play as the grid operator for a fictional South African Karoo town running on 100% clean energy (Solar PV, Wind, and a 200 MWh Battery Bank). Keep the lights on from **07:00 to 22:00**—especially when the big rugby match kicks off at **18:00**, right as the sun sets and the wind drops.
+You play as the grid operator for Springbok Town, a fictional South African Karoo town running on 100% clean energy (Solar PV, Wind, and a 200 MWh Battery Bank). Keep the lights on from **07:00 to 22:00**—especially when the big rugby match kicks off at **18:00**, right as the sun sets and the wind drops.
 
 <!-- Replace or add your screenshot/recording before sharing -->
 <!-- ![Watts for Supper Gameplay](./screenshot.png) -->
