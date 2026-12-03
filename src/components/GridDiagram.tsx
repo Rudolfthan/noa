@@ -402,7 +402,7 @@ export function GridDiagram({ slot, mode, batteryMWh, isBlackout, isPaused }: Gr
           {/* Ground horizon */}
           <line x1="18" y1="168" x2="220" y2="168" stroke="#262B34" strokeWidth="1.5" />
 
-          {/* 3 Minimalist Karoo Houses */}
+          {/* 3 Minimalist Springbok Houses */}
           {[
             { x: 26, y: 112, w: 50, h: 56 },
             { x: 92, y: 98, w: 56, h: 70 },

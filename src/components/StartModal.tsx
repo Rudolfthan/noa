@@ -21,7 +21,7 @@ export function StartModal({ onStart }: StartModalProps) {
             1. Keep Springbok Town powered from <strong className="text-zinc-100">07:00 to 22:00</strong> using Solar, Wind, and your <span className="font-mono tabular-nums text-[#00C2A8]">200 MWh</span> Battery Bank.
           </p>
           <p>
-            2. Select <strong className="text-[#00C2A8]">CHARGE</strong> when renewables exceed demand, <strong className="text-zinc-100">SWITCH</strong> to run directly on renewables, and <strong className="text-amber-400">SUPPLY</strong> to cover deficits.
+            2. Select <strong className="text-[#00C2A8]">CHARGE</strong> when renewables exceed demand, <strong className="text-zinc-100">DIRECT</strong> to run directly on renewables, and <strong className="text-amber-400">SUPPLY</strong> to cover deficits.
           </p>
           <p>
             3. Store enough energy midday—when the big rugby match kicks off at <strong className="text-zinc-100">18:00</strong>, the sun sets and the wind dies down.

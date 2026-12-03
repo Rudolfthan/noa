@@ -1,6 +1,6 @@
 import type { HourlySlot } from '../types';
 
-/** Starting energy stored in the Karoo town battery bank (MWh). */
+/** Starting energy stored in the Springbok Town battery bank (MWh). */
 export const INITIAL_BATTERY_MWH = 60;
 
 /** Maximum usable capacity of the modular 3x3 battery bank (MWh). */
@@ -113,7 +113,7 @@ export const HOURLY_SCHEDULE: HourlySlot[] = [
     wind: 25,
     weather: 'Gusty Dusk',
     temperatureC: 20,
-    event: 'Karoo Wind Gust: Wind +15 MW',
+    event: 'Springbok Wind Gust: Wind +15 MW',
   },
   {
     time: '18:00',
@@ -161,7 +161,7 @@ export const HOURLY_SCHEDULE: HourlySlot[] = [
     demand: 25,
     solar: 0,
     wind: 25,
-    weather: 'Cool Karoo Wind',
+    weather: 'Cool Springbok Wind',
     temperatureC: 12,
   },
 ];

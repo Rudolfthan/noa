@@ -45,13 +45,13 @@ export function evaluateHour(
     };
   }
 
-  if (mode === 'SWITCH') {
+  if (mode === 'DIRECT') {
     if (netBalance < 0) {
       return {
         nextBatteryMWh: batteryMWh,
         batteryDeltaMWh: 0,
         isBlackout: true,
-        blackoutReason: `Direct SWITCH mode couldn't cover the ${Math.abs(netBalance)} MW deficit at ${slot.time}`,
+        blackoutReason: `DIRECT mode couldn't cover the ${Math.abs(netBalance)} MW deficit at ${slot.time}`,
       };
     }
     return {

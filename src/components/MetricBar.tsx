@@ -78,7 +78,7 @@ export function MetricBar({ slot, batteryMWh }: MetricBarProps) {
           {slot.solar} <span className="text-sm font-normal text-zinc-500">MW</span>
         </p>
         <p className="mt-1 text-xs text-zinc-400">
-          {slot.solar === 0 ? 'No sunlight' : 'Karoo PV array active'}
+          {slot.solar === 0 ? 'No sunlight' : 'Springbok PV array active'}
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export function MetricBar({ slot, batteryMWh }: MetricBarProps) {
           {slot.wind} <span className="text-sm font-normal text-zinc-500">MW</span>
         </p>
         <p className="mt-1 text-xs text-zinc-400">
-          {slot.wind === 0 ? 'Calm conditions' : 'Karoo ridge turbines'}
+          {slot.wind === 0 ? 'Calm conditions' : 'Springbok ridge turbines'}
         </p>
       </div>
 

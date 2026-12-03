@@ -1,10 +1,10 @@
 /** Operating mode selected by the grid operator. */
-export type GridMode = 'CHARGE' | 'SWITCH' | 'SUPPLY';
+export type GridMode = 'CHARGE' | 'DIRECT' | 'SUPPLY';
 
 /** High-level lifecycle phase of the shift. */
 export type GamePhase = 'start' | 'playing' | 'won' | 'blackout';
 
-/** One 1-hour slot in the 07:00–22:00 Karoo town schedule. */
+/** One 1-hour slot in the 07:00–22:00 Springbok Town schedule. */
 export interface HourlySlot {
   /** Clock label (e.g. "07:00"). */
   time: string;
@@ -16,7 +16,7 @@ export interface HourlySlot {
   solar: number;
   /** Wind turbine generation in MW. */
   wind: number;
-  /** Short Karoo weather summary for the forecast card. */
+  /** Short Springbok weather summary for the forecast card. */
   weather: string;
   /** Ambient temperature in degrees Celsius. */
   temperatureC: number;

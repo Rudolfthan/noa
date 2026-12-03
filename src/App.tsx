@@ -18,7 +18,7 @@ const TICK_INTERVAL_MS = 50;
 export function App() {
   const [gamePhase, setGamePhase] = useState<GamePhase>('start');
   const [hourIndex, setHourIndex] = useState(0);
-  const [mode, setMode] = useState<GridMode>('SWITCH');
+  const [mode, setMode] = useState<GridMode>('DIRECT');
   const [batteryMWh, setBatteryMWh] = useState(INITIAL_BATTERY_MWH);
   const [isPaused, setIsPaused] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -30,7 +30,7 @@ export function App() {
 
   const resetAndStart = useCallback(() => {
     setHourIndex(0);
-    setMode('SWITCH');
+    setMode('DIRECT');
     setBatteryMWh(INITIAL_BATTERY_MWH);
     setIsPaused(false);
     setElapsedMs(0);
@@ -43,13 +43,13 @@ export function App() {
     setIsPaused((prev) => !prev);
   }, []);
 
-  // Keyboard shortcuts: 1 = CHARGE, 2 = SWITCH, 3 = SUPPLY, Space = Pause/Play
+  // Keyboard shortcuts: 1 = CHARGE, 2 = DIRECT, 3 = SUPPLY, Space = Pause/Play
   useEffect(() => {
     if (gamePhase !== 'playing') return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === '1') setMode('CHARGE');
-      else if (event.key === '2') setMode('SWITCH');
+      else if (event.key === '2') setMode('DIRECT');
       else if (event.key === '3') setMode('SUPPLY');
       else if (event.code === 'Space') {
         event.preventDefault();

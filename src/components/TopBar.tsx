@@ -10,7 +10,7 @@ interface TopBarProps {
   onTogglePause: () => void;
 }
 
-/** Minimal weather icon matching the slot's Karoo conditions. */
+/** Minimal weather icon matching the slot's Springbok conditions. */
 function WeatherIcon({ slot }: { slot: HourlySlot }) {
   if (slot.solar === 0 && slot.wind >= 15) {
     return <Wind className="h-4 w-4 text-[#00C2A8]" />;
@@ -112,7 +112,7 @@ export function TopBar({
         <p className="mt-1 truncate text-sm font-medium text-zinc-100">{bannerText}</p>
       </div>
 
-      {/* Right: Karoo Forecast cell */}
+      {/* Right: Springbok Forecast cell */}
       <div className="flex items-center justify-between px-4 py-3.5 lg:col-span-3">
         <div>
           <p className="font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
