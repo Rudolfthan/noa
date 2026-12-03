@@ -4,6 +4,8 @@ A clean-energy microgrid management game built with React, TypeScript, and Tailw
 
 You play as the grid operator for Springbok Town, a fictional South African town running on 100% clean energy (Solar PV, Wind, and a 200 MWh Battery Bank). Keep the lights on from **07:00 to 22:00**—especially when the big rugby match kicks off at **18:00**, right as the sun sets and the wind drops.
 
+**Live Demo:** https://noa-game.rudolfthan.co.za/
+
 ![alt text](image.png)
 
 ## How to Play
@@ -46,3 +48,13 @@ The codebase is intentionally modular for an easy walkthrough:
 - `src/engine/gridMath.ts` — Pure functions (`calculateGridBalance`, `evaluateHour`, `getBatteryPercent`, `getVillagePowerStatus`).
 - `src/components/` — Focused UI modules: `TopBar.tsx`, `GridDiagram.tsx` (animated SVG schematic), `ControlPanel.tsx`, `MetricBar.tsx`, `StartModal.tsx`, and `EndModal.tsx`.
 - `src/App.tsx` — Game loop timer, keyboard shortcuts, and state transitions.
+
+
+
+
+
+The Story 
+Sketch to Live Demo
+One Honest Check
+My AI Journey
+Q&A
